@@ -1,0 +1,59 @@
+# Rapide
+
+### Expressive DX. Go 1.27 Generics. Single Binary.
+
+**Rapide** is a full-stack, zero-dependency Go 1.27 web framework inspired by **Laravel** — built on Go 1.27 generic methods, `net/http.ServeMux`, `reflect.TypeFor[T]()`, and `iter.Seq` iterators.
+
+Deploy an entire modern web application — HTTP server, generic ORM, SQL-backed queues & chains/batches, task scheduler, persistent sessions, cache, Sanctum API tokens, Socialite OAuth2, real-time Live Inertia props, auto-generated TypeScript routes & types, OpenAPI 3.1 docs, and observability — as **one compiled binary** with zero external infrastructure required to start.
+
+---
+
+## Repositories
+
+| Repository | Description | Install |
+| :--- | :--- | :--- |
+| **[rapide-go/rapide](https://github.com/rapide-go/rapide)** | Core zero-dependency Go 1.27 full-stack web framework & CLI | `go get github.com/rapide-go/rapide@v0.1.0` |
+| **[rapide-go/inertia](https://github.com/rapide-go/inertia)** | Standalone, framework-agnostic Inertia.js v3 adapter for Go | `go get github.com/rapide-go/inertia@v0.1.0` |
+| **[rapide-go/watch](https://github.com/rapide-go/watch)** | Real-time observability dashboard (`/_watch`) for Rapide apps | `go get github.com/rapide-go/watch@v0.1.0` |
+| **[rapide-go/starter](https://github.com/rapide-go/starter)** | Full-stack Inertia.js v3 + Svelte 5 + SQLite reference starter app | `git clone https://github.com/rapide-go/starter` |
+| **[rapide-go/docs](https://github.com/rapide-go/docs)** | Complete 39-page feature-by-feature documentation manual | [Browse Docs](https://github.com/rapide-go/docs/blob/main/index.md) |
+
+---
+
+## Quick Taste
+
+```go
+type CreatePostRequest struct {
+    Title string `json:"title" validate:"required,min=3,max=140"`
+    Body  string `json:"body" validate:"required,min=10"`
+}
+
+func (r *CreatePostRequest) PrepareForValidation() {
+    r.Title = strings.TrimSpace(r.Title)
+}
+
+// Typed validation, OpenAPI 3.1 schema, and TypeScript client codegen — automatically:
+api.PostTyped("/posts", func(c *ctx.Ctx, in CreatePostRequest) (models.Post, error) {
+    post, err := query.Query[models.Post]().Create(models.Post{
+        Title: in.Title,
+        Slug:  str.Slug(in.Title),
+        Body:  in.Body,
+    })
+    if err != nil {
+        return models.Post{}, err
+    }
+
+    cache.Forget("posts:all")
+    events.Dispatch(PostPublished{Post: post}) // Auto-refreshes Live Inertia props over SSE!
+    return post, nil
+}).SetName("posts.store")
+```
+
+---
+
+## Why Rapide?
+
+- **Zero external dependencies in core** — pure Go 1.27 standard library (`CGO_ENABLED=0` single-binary builds).
+- **End-to-end TypeScript codegen (`go run . gen:ts`)** — generates `types.ts`, typed `routes.ts`, and `live.ts` directly from Go routes & structs.
+- **Real-time Live Inertia Props (`/_inertia/live`)** — `events.Dispatch(...)` automatically triggers targeted browser partial reloads over native SSE (no WebSockets, no Redis).
+- **Hardened by default** — CSRF protection, session-fixation regeneration, open-redirect guards, bounded request/upload decoding, `os.OpenRoot` storage confinement, and security headers out of the box.
