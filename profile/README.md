@@ -13,7 +13,7 @@ Deploy an entire modern web application — HTTP server, generic ORM, SQL-backed
 | Repository | Description | Install |
 | :--- | :--- | :--- |
 | **[rapide-go/rapide](https://github.com/rapide-go/rapide)** | Core zero-dependency Go 1.27 full-stack web framework & CLI | `go get github.com/rapide-go/rapide@v0.1.1` |
-| **[rapide-go/inertia-go](https://github.com/rapide-go/inertia-go)** | Standalone, framework-agnostic Inertia.js v3 adapter for Go | `go get github.com/rapide-go/inertia-go@v0.1.1` |
+| **[rapide-go/inertia-go](https://github.com/rapide-go/inertia-go)** | Standalone, framework-agnostic Inertia.js v3 adapter for Go | `go get github.com/rapide-go/inertia-go@v0.1.2` |
 | **[rapide-go/watch](https://github.com/rapide-go/watch)** | Real-time observability dashboard (`/_watch`) for Rapide apps | `go get github.com/rapide-go/watch@v0.1.1` |
 | **[rapide-go/starter](https://github.com/rapide-go/starter)** | Full-stack Inertia.js v3 + Svelte 5 + SQLite reference starter app | `git clone https://github.com/rapide-go/starter` |
 | **[rapide-go/docs](https://github.com/rapide-go/docs)** | Complete 39-page feature-by-feature documentation manual | [Browse Docs](https://github.com/rapide-go/docs/blob/main/index.md) |
@@ -23,6 +23,7 @@ Deploy an entire modern web application — HTTP server, generic ORM, SQL-backed
 ## Quick Taste
 
 ```go
+// app/http/requests/post_request.go
 type CreatePostRequest struct {
     Title string `json:"title" validate:"required,min=3,max=140"`
     Body  string `json:"body" validate:"required,min=10"`
@@ -32,8 +33,12 @@ func (r *CreatePostRequest) PrepareForValidation() {
     r.Title = strings.TrimSpace(r.Title)
 }
 
-// Typed validation, OpenAPI 3.1 schema, and TypeScript client codegen — automatically:
-api.PostTyped("/posts", func(c *ctx.Ctx, in CreatePostRequest) (models.Post, error) {
+// app/http/controllers/post_controller.go
+var Posts = &PostController{}
+
+type PostController struct{}
+
+func (ctrl *PostController) Store(c *ctx.Ctx, in requests.CreatePostRequest) (models.Post, error) {
     post, err := query.Query[models.Post]().Create(models.Post{
         Title: in.Title,
         Slug:  str.Slug(in.Title),
@@ -44,9 +49,12 @@ api.PostTyped("/posts", func(c *ctx.Ctx, in CreatePostRequest) (models.Post, err
     }
 
     cache.Forget("posts:all")
-    events.Dispatch(PostPublished{Post: post}) // Auto-refreshes Live Inertia props over SSE!
+    events.Dispatch(events.PostPublished{Post: post})
     return post, nil
-}).SetName("posts.store")
+}
+
+// routes/api.go
+api.PostTyped("/posts", controllers.Posts.Store).SetName("posts.store")
 ```
 
 ---
