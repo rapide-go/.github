@@ -54,7 +54,13 @@ func (ctrl *PostController) Store(c *ctx.Ctx, in requests.CreatePostRequest) (mo
 }
 
 // routes/api.go
-api.PostTyped("/posts", controllers.Posts.Store).SetName("posts.store")
+func RegisterAPI(r *router.Router) {
+    r.Group("/api", func(api *router.Router) {
+        api.Use(middleware.Throttle(60, time.Minute))
+        api.GetTyped("/posts", controllers.Posts.Index).SetName("posts.index")
+        api.PostTyped("/posts", controllers.Posts.Store).SetName("posts.store")
+    })
+}
 ```
 
 ---
