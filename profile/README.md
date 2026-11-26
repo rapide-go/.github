@@ -12,9 +12,9 @@ Deploy an entire modern web application — HTTP server, generic ORM, SQL-backed
 
 | Repository | Description | Install |
 | :--- | :--- | :--- |
-| **[rapide-go/rapide](https://github.com/rapide-go/rapide)** | Core zero-dependency Go 1.27 full-stack web framework & CLI | `go get github.com/rapide-go/rapide@v0.1.0` |
-| **[rapide-go/inertia](https://github.com/rapide-go/inertia)** | Standalone, framework-agnostic Inertia.js v3 adapter for Go | `go get github.com/rapide-go/inertia@v0.1.0` |
-| **[rapide-go/watch](https://github.com/rapide-go/watch)** | Real-time observability dashboard (`/_watch`) for Rapide apps | `go get github.com/rapide-go/watch@v0.1.0` |
+| **[rapide-go/rapide](https://github.com/rapide-go/rapide)** | Core zero-dependency Go 1.27 full-stack web framework & CLI | `go get github.com/rapide-go/rapide@v0.1.1` |
+| **[rapide-go/inertia-go](https://github.com/rapide-go/inertia-go)** | Standalone, framework-agnostic Inertia.js v3 adapter for Go | `go get github.com/rapide-go/inertia-go@v0.1.1` |
+| **[rapide-go/watch](https://github.com/rapide-go/watch)** | Real-time observability dashboard (`/_watch`) for Rapide apps | `go get github.com/rapide-go/watch@v0.1.1` |
 | **[rapide-go/starter](https://github.com/rapide-go/starter)** | Full-stack Inertia.js v3 + Svelte 5 + SQLite reference starter app | `git clone https://github.com/rapide-go/starter` |
 | **[rapide-go/docs](https://github.com/rapide-go/docs)** | Complete 39-page feature-by-feature documentation manual | [Browse Docs](https://github.com/rapide-go/docs/blob/main/index.md) |
 
