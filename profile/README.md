@@ -2,7 +2,7 @@
 
 ### Expressive DX. Go 1.27 Generics. Single Binary.
 
-**Rapide** is a full-stack, zero-dependency Go 1.27 web framework inspired by **Laravel** — built on Go 1.27 generic methods, `net/http.ServeMux`, `reflect.TypeFor[T]()`, and `iter.Seq` iterators.
+**Rapide** is a full-stack, zero-dependency Go 1.27 web framework inspired by **Laravel** — built on Go 1.27 and the Go standard library.
 
 Deploy an entire modern web application — HTTP server, generic ORM, SQL-backed queues & chains/batches, task scheduler, persistent sessions, cache, Sanctum API tokens, Socialite OAuth2, real-time Live Inertia props, auto-generated TypeScript routes & types, OpenAPI 3.1 docs, and observability — as **one compiled binary** with zero external infrastructure required to start.
 
